@@ -1,0 +1,34 @@
+global_costmap:
+  global_frame: world
+  robot_base_frame: OurCar/INS
+
+  update_frequency: 10.0
+  publish_frequency: 10.0
+  transform_tolerance: 0.5
+
+  always_send_full_costmap: false
+  static_map: true
+  rolling_window: false
+
+  # width: 100.0
+  # height: 100.0
+  resolution: 0.45
+
+  plugins:
+  - { name: static_layer, type: "costmap_2d::StaticLayer" }
+  - { name: inflation_layer, type: "costmap_2d::InflationLayer" }
+
+  static_layer:
+    map_topic: /projected_map
+    track_unknown_space: true
+    subscribe_to_updates: false
+    unknown_cost_value: 0
+    # width: 100.0
+    # height: 100.0
+
+  inflation_layer:
+    inflation_radius: 2.5
+    cost_scaling_factor: 5.0
+
+# for more information about the parameters, please refer to:
+# rosrun rosrun rqt_reconfigure rqt_reconfigure (run this after running the launch file)

@@ -1,0 +1,20 @@
+<launch>
+  <node pkg="nodelet" type="nodelet" name="nodelet_manager" args="manager" />
+
+  <node pkg="nodelet" type="nodelet" name="depth_image_nodelet"
+        args="load depth_image_proc/point_cloud_xyz nodelet_manager">
+    <remap from="camera_info" to="/Unity_ROS_message_Rx/OurCar/Sensors/DepthCamera/camera_info"/>
+    <remap from="image_rect" to="/Unity_ROS_message_Rx/OurCar/Sensors/DepthCamera/image_raw"//>
+    <remap from="points" to="Unity_ROS_message_Rx/OurCar/Sensors/DepthCamera/pointcloud"/>
+  </node>
+  
+  <node pkg="octomap_server" type="octomap_server_node" name="octomap_server">
+    <param name="resolution" value="0.6" />
+    <param name="frame_id" type="string" value="world" />
+    <param name="sensor_model/max_range" value="30.0" />
+    <param name="pointcloud_min_z" value="-10" />
+    <param name="pointcloud_max_z" value="10" />
+    <param name="publish_2d_map" value="true" />
+    <remap from="/cloud_in" to="Unity_ROS_message_Rx/OurCar/Sensors/DepthCamera/pointcloud" />
+  </node> 
+</launch>

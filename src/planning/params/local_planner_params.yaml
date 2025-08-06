@@ -1,0 +1,29 @@
+TebLocalPlannerROS:
+
+  odom_topic: "/Unity_ROS_message_Rx/OurCar/CoM/odom"
+  publish_feedback: true
+  min_turning_radius: 1.5
+  wheelbase: 0.5
+  max_vel_x: 10.0
+  acc_lim_x: 3.0
+  max_vel_theta: 0.5
+  acc_lim_theta: 0.5
+  dt_ref: 0.2  # Reference time step for the optimization = 1/frequency of controller
+  dt_hysteresis: 0.02  # Hysteresis time step for the optimization = 1/10 of dt_ref
+  teb_autosize: true
+  free_goal_vel: true  # Allow free goal velocity
+
+  max_global_plan_lookahead_dist: 7.0  # Maximum distance to look ahead for global plan
+  
+
+  # Weights (of different conditions) for the optimization
+  weight_kinematics_forward_drive: 10.0
+  weight_kinematics_turning_radius: 10.0
+  weight_shortest_path: 20.0
+  weight_optimaltime: 3000.0
+
+  oscillation_recovery: false  # Enable oscillation recovery behavior
+
+
+# for more information about the parameters, please refer to:
+# rosrun rosrun rqt_reconfigure rqt_reconfigure (run this after running the launch file)

@@ -1,0 +1,11 @@
+# define corner points of car structure (in meters)
+footprint: [[-2.2,-1], [2.2,-1], [2.2,1], [-2.2,1]]
+# define the footprint padding (in meters)
+footprint_padding: 0.20
+
+track_unknown_space: true  # whether to enable planning for goals in the unknown space of costmap
+unknown_cost_value: 0  # cost value for unknown space
+
+
+# for more information about the parameters, please refer to:
+# rosrun rosrun rqt_reconfigure rqt_reconfigure (run this after running the launch file)

@@ -1,0 +1,17 @@
+<launch>
+    <!-- Parameters for sensor TF broadcaster -->
+    <arg name="ins_frame" default="OurCar/INS"/>
+    <arg name="depth_camera_frame" default="OurCar/Sensors/DepthCamera"/>
+    <arg name="rgb_camera_left_frame" default="OurCar/Sensors/LeftRGBCamera"/>
+    <arg name="rgb_camera_right_frame" default="OurCar/Sensors/RightRGBCamera"/>
+    <arg name="semantic_camera_frame" default="OurCar/Sensors/SemanticCamera"/>
+
+    <!-- Launch the sensor TF broadcaster node -->
+    <node pkg="perception" type="sensor_tf_broadcaster.py" name="sensor_tf_broadcaster" output="screen">
+        <param name="ins_frame" value="$(arg ins_frame)"/>
+        <param name="depth_camera_frame" value="$(arg depth_camera_frame)"/>
+        <param name="rgb_camera_left_frame" value="$(arg rgb_camera_left_frame)"/>
+        <param name="rgb_camera_right_frame" value="$(arg rgb_camera_right_frame)"/>
+        <param name="semantic_camera_frame" value="$(arg semantic_camera_frame)"/>
+    </node>
+</launch>

@@ -1,0 +1,3 @@
+<launch>
+    <node pkg="decision" type="decision_making.py" name="decision_making" output="screen"/>
+</launch>

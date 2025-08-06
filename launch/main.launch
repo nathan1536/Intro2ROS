@@ -1,0 +1,7 @@
+<launch>
+    <include file="$(find simulation)/launch/simulation.launch"/>
+    <include file="$(find planning)/launch/planning+control.launch"/>
+    <include file="$(find perception)/src/perception/launch/traffic_light_detector.launch"/>
+    <include file="$(find perception)/src/perception/launch/sensor_tf_broadcaster.launch"/>
+    <include file="$(find decision)/src/decision/launch/decision_making.launch"/>
+</launch>

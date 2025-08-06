@@ -1,0 +1,17 @@
+<launch>
+    <!-- Parameters for traffic light detector -->
+    <arg name="model_path" default="$(find perception)/models/traffic_lights/traffic_light_detector.pt"/>
+    <arg name="left_camera_topic" default="/Unity_ROS_message_Rx/OurCar/Sensors/RGBCameraLeft/image_raw"/>
+    <arg name="right_camera_topic" default="/Unity_ROS_message_Rx/OurCar/Sensors/RGBCameraRight/image_raw"/>
+    <arg name="depth_topic" default="/Unity_ROS_message_Rx/OurCar/Sensors/DepthCamera/image_raw"/>
+    <arg name="confidence_threshold" default="0.5"/>
+
+    <!-- Launch the traffic light detector node -->
+    <node pkg="perception" type="traffic_light_detector.py" name="traffic_light_detector" output="screen">
+        <param name="traffic_light_model_path" value="$(arg model_path)"/>
+        <param name="left_camera_topic" value="$(arg left_camera_topic)"/>
+        <param name="right_camera_topic" value="$(arg right_camera_topic)"/>
+        <param name="depth_image_topic" value="$(arg depth_topic)"/>
+        <param name="confidence_threshold" value="$(arg confidence_threshold)"/>
+    </node>
+</launch>

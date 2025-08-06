@@ -1,0 +1,4 @@
+# Request: none (empty line)
+---
+bool   success             # true if reset performed
+string message             # status / error text
